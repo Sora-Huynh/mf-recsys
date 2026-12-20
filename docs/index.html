@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mf-recsys: Matrix Factorisation for Movie Recommendation</title>
+<style>
+  :root { --accent: #1F4E79; --muted: #5b6470; --line: #dfe3e8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: #1c1f23; line-height: 1.55; background: #fafbfc; }
+  main { max-width: 980px; margin: 0 auto; padding: 40px 20px 60px; }
+  h1 { font-size: 1.9rem; margin: 0 0 6px; color: var(--accent); }
+  .sub { color: var(--muted); margin: 0 0 18px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  .links a { text-decoration: none; padding: 8px 14px; border-radius: 6px; font-weight: 600;
+             border: 1px solid var(--accent); color: var(--accent); background: #fff; }
+  .links a.primary { background: var(--accent); color: #fff; }
+  h2 { font-size: 1.15rem; color: var(--accent); border-bottom: 1px solid var(--line);
+       padding-bottom: 4px; margin-top: 32px; }
+  table { border-collapse: collapse; width: 100%; max-width: 620px; background: #fff; }
+  th, td { padding: 7px 12px; border-bottom: 1px solid var(--line); text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  tr.best td { font-weight: 700; }
+  .viewer { width: 100%; height: 85vh; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .note { color: var(--muted); font-size: 0.9rem; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Matrix Factorisation for Movie Recommendation</h1>
+  <p class="sub">Comparing numerical methods (truncated SVD, ALS, SGD) on MovieLens-1M ·
+     Course project, Numerical Methods for Data Science (AS2069), HCMUT, Fall 2026 · Group 01</p>
+
+  <div class="links">
+    <a class="primary" href="report.pdf" target="_blank" rel="noopener">Read the report (PDF)</a>
+    <a href="https://github.com/Sora-Huynh/mf-recsys">Code on GitHub</a>
+  </div>
+
+  <h2>Overview</h2>
+  <p>We predict missing ratings in the 6,040 × 3,706 user–movie matrix of MovieLens-1M
+     (1,000,209 ratings, 95.5% sparse) with the model
+     r̂<sub>ui</sub> = μ + b<sub>u</sub> + b<sub>i</sub> + p<sub>u</sub><sup>T</sup>q<sub>i</sub>,
+     and compare three numerical ways to find the factorisation:</p>
+  <ul>
+    <li><strong>Truncated SVD</strong> of the sparse residual matrix;</li>
+    <li><strong>ALS</strong>, solving each ridge system with a hand-written Cholesky solver;</li>
+    <li><strong>SGD</strong> with plain, Momentum and Adam updates and early stopping.</li>
+  </ul>
+
+  <h2>Results on the test set</h2>
+  <table>
+    <thead><tr><th>Model</th><th>RMSE</th><th>MAE</th><th>Training time (s)</th></tr></thead>
+    <tbody>
+      <tr><td>Global mean</td><td>1.1165</td><td>0.9332</td><td>0.002</td></tr>
+      <tr><td>Mean + bias</td><td>0.9085</td><td>0.7183</td><td>0.04</td></tr>
+      <tr><td>Truncated SVD</td><td>0.8815</td><td>0.6937</td><td>0.37</td></tr>
+      <tr class="best"><td>ALS</td><td>0.8553</td><td>0.6667</td><td>0.49</td></tr>
+      <tr><td>Best SGD</td><td>0.8621</td><td>0.6744</td><td>10.42</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Report</h2>
+  <p class="note">The report is written in Vietnamese. If it does not display below
+     (for example on a phone), <a href="report.pdf" target="_blank" rel="noopener">open the PDF directly</a>.</p>
+  <object class="viewer" data="report.pdf#view=FitH" type="application/pdf">
+    <p><a href="report.pdf">Download the report (PDF)</a></p>
+  </object>
+
+  <footer>Ho Chi Minh City University of Technology (HCMUT), VNU-HCM · Supervisor: Dau The Phiet</footer>
+</main>
+</body>
+</html>
